@@ -120,8 +120,8 @@ class KBizParser(models.AbstractModel):
             total_amt += float(vals['amount'])
             tx1 = dict(vals)
             #del tx1['balance']
-            already_imported = self.env["account.statement.line"].search(
-                {[{"unique_import_id", "=", tx1["unique_import_id"]}]}
+            already_imported = self.env["account.bank.statement.line"].search(
+                [("unique_import_id", "=", tx1["unique_import_id"])]
             )
             if len(already_imported) > 0:
                 _logger.warning(_("Statement line %d was already imported", lineno))
